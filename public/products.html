@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <title>Produkte &amp; Bestellen – V-Guide</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a href="index.html" class="logo">V-Guide</a>
+      <button class="nav-toggle" aria-label="Navigation öffnen" id="navToggle">☰</button>
+      <nav class="main-nav" id="mainNav">
+        <a href="index.html">Home</a>
+        <a href="products.html" class="active">Produkte &amp; Bestellen</a>
+        <a href="about.html">About Us</a>
+        <a href="agb.html">AGB</a>
+        <a href="impressum.html">Kontakt</a>
+      </nav>
+      <button id="authTrigger" class="btn btn-secondary btn-small">Login / Registrierung</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="shell">
+        <h1>Produkte &amp; Bestellen</h1>
+        <p class="lead">
+          Wähle vorbereitete CN-Fans-Produkte oder füge deinen eigenen Link hinzu. Alles landet in einem Warenkorb,
+          der sich an großen Shops orientiert – inklusive 7&nbsp;% Service Fee und Gewichtskontrolle (8&nbsp;kg Limit).
+        </p>
+      </div>
+    </section>
+
+    <section class="section section-soft">
+      <div class="shell">
+        <h2>V-Guide Produktauswahl (CN-Fans)</h2>
+        <div id="productGrid" class="product-grid"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="shell">
+        <div class="two-col stacked-on-mobile">
+          <div>
+            <h2>Eigener CN-Fans-Link</h2>
+            <form id="linkForm" class="card-form">
+              <div class="field">
+                <label for="cnLink">CN-Fans Link</label>
+                <input id="cnLink" type="url" placeholder="https://cnfans.com/..." required />
+              </div>
+              <button type="submit" class="btn btn-primary">Produktdaten laden</button>
+              <p class="hint">Die von dir genannten Produkte sind im Backend hinterlegt. Andere Links kannst du manuell ausfüllen.</p>
+            </form>
+
+            <form id="customProductForm" class="card-form hidden">
+              <h3>Produktdetails</h3>
+              <div class="field">
+                <label for="customName">Produktname</label>
+                <input id="customName" required />
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="customPriceUsd">Preis (USD)</label>
+                  <input id="customPriceUsd" type="number" step="0.01" min="0" required />
+                </div>
+                <div class="field">
+                  <label for="customWeight">Gewicht (kg, geschätzt)</label>
+                  <input id="customWeight" type="number" step="0.01" min="0" />
+                </div>
+              </div>
+              <div class="field">
+                <label for="customNotes">Notizen (Größe, Farbe, etc.)</label>
+                <input id="customNotes" />
+              </div>
+              <button type="button" id="customAddToCart" class="btn btn-secondary">In den Warenkorb</button>
+            </form>
+          </div>
+
+          <div>
+            <h2>Warenkorb</h2>
+            <div id="cartEmpty" class="empty-state">
+              Dein Warenkorb ist noch leer.
+            </div>
+            <div id="cartContainer" class="cart-card hidden">
+              <div id="cartItems"></div>
+              <div class="cart-summary">
+                <div class="cart-line">
+                  <span>Summe Produkte</span><span id="sumProducts"></span>
+                </div>
+                <div class="cart-line">
+                  <span>Service Fee (7&nbsp;%)</span><span id="sumServiceFee"></span>
+                </div>
+                <div class="cart-line emphasis">
+                  <span>Zwischensumme (ohne Versand)</span><span id="sumTotal"></span>
+                </div>
+                <div class="cart-line">
+                  <span>Gesamtgewicht</span><span id="sumWeight"></span>
+                </div>
+                <p id="weightHint" class="hint"></p>
+              </div>
+              <div class="cart-actions">
+                <button id="clearCart" class="btn btn-ghost">Warenkorb leeren</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft">
+      <div class="shell">
+        <h2>Checkout &amp; Bestellanfrage</h2>
+        <div class="checkout-grid">
+          <form id="checkoutForm" class="card-form">
+            <h3>Deine Daten</h3>
+            <p class="hint" id="checkoutUserHint">Du bist aktuell nicht eingeloggt.</p>
+            <div class="field">
+              <label for="fullName">Vollständiger Name</label>
+              <input id="fullName" required />
+            </div>
+            <div class="field">
+              <label for="email">E-Mail</label>
+              <input id="email" type="email" required />
+            </div>
+            <div class="field">
+              <label for="street">Straße &amp; Nr.</label>
+              <input id="street" required />
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="zip">PLZ</label>
+                <input id="zip" required />
+              </div>
+              <div class="field">
+                <label for="city">Ort</label>
+                <input id="city" required />
+              </div>
+            </div>
+            <div class="field">
+              <label for="country">Land</label>
+              <input id="country" value="Deutschland" />
+            </div>
+            <div class="field">
+              <label for="contactHandle">Bevorzugter Kontakt</label>
+              <input id="contactHandle" placeholder="@deinname oder Nummer" />
+            </div>
+            <div class="field checkbox-field">
+              <label><input type="checkbox" id="acceptTerms" /> <span>AGB gelesen &amp; akzeptiert.</span></label>
+            </div>
+            <div class="field checkbox-field">
+              <label><input type="checkbox" id="acceptDelay" /> <span>Mir ist bewusst, dass Sammelbestellungen ca. 3–5 Tage zusätzliche Laufzeit bedeuten.</span></label>
+            </div>
+            <button type="submit" class="btn btn-primary">Bestellanfrage vorbereiten</button>
+          </form>
+
+          <div>
+            <h3>Bestellanfrage &amp; PayPal</h3>
+            <p>
+              Nach dem Checkout erzeugt V-Guide eine strukturierte Bestellanfrage, die du per E-Mail an den Support senden kannst.
+              Die eigentliche PayPal-Zahlung erfolgt nach Bestätigung manuell – eine API-Integration kann später ergänzt werden.
+            </p>
+            <textarea id="orderSummary" class="order-summary" readonly></textarea>
+            <button id="sendMail" class="btn btn-secondary" disabled>Bestellanfrage per E-Mail senden</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>&copy; <span id="year"></span> V-Guide – We Guide You Safe.</span>
+      <div class="footer-links">
+        <a href="about.html">About Us</a>
+        <a href="agb.html">AGB</a>
+        <a href="impressum.html">Kontakt &amp; Impressum</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Auth Modal & Chatbot identisch zu index.html -->
+  <div id="authModal" class="modal hidden" aria-hidden="true">
+    <div class="modal-backdrop"></div>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2>Dein V-Guide Account</h2>
+        <button class="modal-close" id="authClose" aria-label="Schließen">×</button>
+      </div>
+      <div class="modal-tabs">
+        <button class="modal-tab modal-tab-active" data-auth-tab="login">Login</button>
+        <button class="modal-tab" data-auth-tab="register">Registrierung</button>
+      </div>
+      <div class="modal-body">
+        <form id="loginForm" class="card-form">
+          <div class="field">
+            <label for="loginEmail">E-Mail</label>
+            <input type="email" id="loginEmail" required />
+          </div>
+          <div class="field">
+            <label for="loginPassword">Passwort</label>
+            <input type="password" id="loginPassword" required />
+          </div>
+          <button type="submit" class="btn btn-primary">Login</button>
+        </form>
+
+        <form id="registerForm" class="card-form hidden">
+          <div class="field">
+            <label for="registerEmail">E-Mail</label>
+            <input type="email" id="registerEmail" required />
+          </div>
+          <div class="field">
+            <label for="registerPassword">Passwort (min. 6 Zeichen)</label>
+            <input type="password" id="registerPassword" required minlength="6" />
+          </div>
+          <button type="submit" class="btn btn-primary">Registrieren</button>
+        </form>
+
+        <p id="authMessage" class="hint"></p>
+      </div>
+    </div>
+  </div>
+
+  <div id="chatbot-root" class="chatbot-root">
+    <button id="chatbot-toggle" class="chatbot-toggle" aria-label="Support-Chat öffnen">?</button>
+    <div id="chatbot-window" class="chatbot-window hidden" aria-label="V-Guide Support Bot">
+      <div class="chatbot-header">
+        <span>V-Guide Support</span>
+        <button id="chatbot-close" class="chatbot-close" aria-label="Support-Chat schließen">×</button>
+      </div>
+      <div id="chatbot-messages" class="chatbot-messages"></div>
+      <form id="chatbot-form" class="chatbot-form">
+        <input id="chatbot-input" type="text" placeholder="Frag uns etwas zu Versand, Service oder Bestellungen..." autocomplete="off" />
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
